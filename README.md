@@ -39,9 +39,12 @@ predict.py uses the manifest threshold and does not claim a real review/lending 
 
 ## Mac setup
 
-Tested on Apple arm64 with **Python 3.13.5**. From the repository directory:
+Tested on Apple arm64 with **Python 3.13.5**. Clone the public source and set up
+the environment:
 
 ```bash
+git clone https://github.com/vivekvattem/creditrisk-ml.git
+cd creditrisk-ml
 python3 --version
 python3 -m venv .venv
 source .venv/bin/activate

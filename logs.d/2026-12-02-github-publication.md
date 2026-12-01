@@ -1,6 +1,6 @@
 # 2026-12-02 — GitHub publication preparation
 
-Status: owner-created public repository verified; upload in progress.
+Status: published to the owner's public repository and verified from a fresh clone.
 Client timezone: Asia/Kolkata.
 
 ## Request and decisions
@@ -23,7 +23,7 @@ Client timezone: Asia/Kolkata.
 - gh is not installed. Git uses osxkeychain, but no noninteractive GitHub helper
   credential or GitHub token environment variable was available. No credential
   values were printed or saved. Git rev-parse confirms no workspace repository.
-- Therefore no remote repository has been created and no files have been pushed.
+- At that first attempt, no remote repository had been created or files pushed.
 
 ## Concrete preparation
 
@@ -53,3 +53,27 @@ Client timezone: Asia/Kolkata.
   license/fresh-machine verification unresolved. No code license was assigned.
 - Refresh the publication audit and verify remote tree/blob hashes after upload.
   Record the published commit receipt locally and completion in this log.
+
+## Published result and verification
+
+- Public URL: https://github.com/vivekvattem/creditrisk-ml, branch main.
+- Initial README commit: 15b8c466977daf9ce6d694c3378de024fbea8490.
+- Project snapshot commit: 7cfbb06af8ea2f2ee868a8f27529e108e010f573.
+  Git tree: 3003dd9b37f0065a477fd888e3d86f148c845193.
+- Uploaded 55 audited files, including 51 UTF-8 text files and four PNG figures.
+  Binary blob hashes matched locally computed Git object hashes before commit.
+  Main was advanced without force, preserving the initial parent commit.
+- Downloaded a fresh public checkout with `git clone --depth 1` into an
+  automatically removed temporary directory. Checked every file's SHA256 and
+  Git blob SHA against the local upload manifest: all 55 matched exactly.
+- Executed `python -m unittest discover -s tests -v` inside that public checkout,
+  using the existing locked virtual environment: 30 tests passed in 3.378 s.
+  The checkout contained no data/, results/, .private/, .venv/ or artifacts/.
+  This verifies source checkout portability, not a fresh-machine dependency install.
+- No model training, extra UCI test performance, demo or license assignment occurred.
+  Commit timestamps were supplied by GitHub normally, without manual backdating.
+- README now includes the verified public clone command. Final metadata changes
+  record this receipt; local publication receipts/manifests remain in ignored
+  results/github-publication/. Workspace Git metadata was not initialized.
+- Remaining optional release work: owner chooses a code license and verifies
+  dependency installation on a fresh compatible machine or CI runner.
