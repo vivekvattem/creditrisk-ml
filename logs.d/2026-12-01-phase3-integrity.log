@@ -1,0 +1,6 @@
+PASS: excluded original test indices from all four experiment conditions.
+PASS: original split and Phase 2 engineered metrics reproduced.
+PASS: all 16 saved model metric pairs recomputed from aligned validation predictions.
+PASS: reliability counts, threshold/confusion counts and all four checkpoint checks.
+PASS: calibration partitions group-disjoint; preprocessing medians match model-fit only.
+PASS: saved calibration forest used 16,798 fit rows; raw/sigmoid scores reload correctly.

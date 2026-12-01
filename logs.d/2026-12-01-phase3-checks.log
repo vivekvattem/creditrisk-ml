@@ -1,0 +1,19 @@
+test_early_stopping_restores_best_weights_instead_of_final_weights (test_neural_training.NeuralTrainingTests.test_early_stopping_restores_best_weights_instead_of_final_weights) ... ok
+test_nonfinite_loss_fails_without_saving_a_checkpoint (test_neural_training.NeuralTrainingTests.test_nonfinite_loss_fails_without_saving_a_checkpoint) ... ok
+test_optimization_history_and_checkpoint_round_trip (test_neural_training.NeuralTrainingTests.test_optimization_history_and_checkpoint_round_trip) ... ok
+test_zero_epochs_is_rejected (test_neural_training.NeuralTrainingTests.test_zero_epochs_is_rejected) ... ok
+test_duplicate_counts_detect_conflicting_labels (test_phase3.Phase3Tests.test_duplicate_counts_detect_conflicting_labels) ... ok
+test_exact_groups_ignore_target_id_and_row_index (test_phase3.Phase3Tests.test_exact_groups_ignore_target_id_and_row_index) ... ok
+test_grouped_and_calibration_splits_keep_groups_and_exclude_test_rows (test_phase3.Phase3Tests.test_grouped_and_calibration_splits_keep_groups_and_exclude_test_rows) ... ok
+test_reliability_bins_preserve_counts_and_include_probability_one (test_phase3.Phase3Tests.test_reliability_bins_preserve_counts_and_include_probability_one) ... ok
+test_sigmoid_fits_only_calibration_observations (test_phase3.Phase3Tests.test_sigmoid_fits_only_calibration_observations) ... ok
+test_threshold_counts_and_inclusive_boundary (test_phase3.Phase3Tests.test_threshold_counts_and_inclusive_boundary) ... ok
+test_fractional_target_is_rejected_before_integer_conversion (test_training_safety.TrainingSafetyTests.test_fractional_target_is_rejected_before_integer_conversion) ... ok
+test_heldout_values_do_not_change_fitted_preprocessing (test_training_safety.TrainingSafetyTests.test_heldout_values_do_not_change_fitted_preprocessing) ... ok
+test_test_evaluation_requires_explicit_opt_in (test_training_safety.TrainingSafetyTests.test_test_evaluation_requires_explicit_opt_in) ... ok
+test_threshold_attains_best_observed_validation_f1 (test_training_safety.TrainingSafetyTests.test_threshold_attains_best_observed_validation_f1) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.935s
+
+OK

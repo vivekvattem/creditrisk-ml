@@ -1,0 +1,383 @@
+{
+  "client_date": "2026-12-01",
+  "timezone": "Asia/Kolkata",
+  "phase": 4,
+  "retained_configuration": {
+    "default_model": "random_forest",
+    "alternative_model": "pytorch_mlp",
+    "engineered_features": true,
+    "calibration": "none",
+    "threshold": 0.3,
+    "threshold_role": "fixed educational flag, distinct from validation-F1 threshold",
+    "split": "original seed-42 stratified 70/15/15; training 21000, validation 4500; original test not scored"
+  },
+  "training_run": {
+    "seed": 42,
+    "counts": {
+      "train": 21000,
+      "validation": 4500,
+      "test": 4500
+    },
+    "positive_rate": {
+      "train": 0.2211904761904762,
+      "validation": 0.22111111111111112,
+      "test": 0.22133333333333333
+    },
+    "validation": {
+      "majority": {
+        "average_precision": 0.22111111111111112,
+        "brier_score": 0.17222099395313684
+      },
+      "logistic_regression": {
+        "average_precision": 0.5104374884731975,
+        "brier_score": 0.14175063973137114
+      },
+      "random_forest": {
+        "average_precision": 0.5463726811087404,
+        "brier_score": 0.13685862112792765
+      },
+      "pytorch_mlp": {
+        "average_precision": 0.5449421864472617,
+        "brier_score": 0.13632728159427643
+      }
+    },
+    "selection_metric": "validation average precision",
+    "selected_model": "random_forest",
+    "threshold_selection": "validation F1",
+    "threshold": 0.2891234648178383,
+    "evaluation_status": "Validation guides development; the seed-42 test partition was previously inspected and is exploratory, not an independent final benchmark.",
+    "test_evaluated": false,
+    "neural_training": {
+      "device": "cpu",
+      "input_dim": 37,
+      "parameter_count": 4545,
+      "completed_epochs": 27,
+      "best_epoch": 22,
+      "best_val_loss": 0.43272390961647034,
+      "training_seconds": 4.816762583097443,
+      "stop_reason": "early_stopping",
+      "settings": {
+        "hidden_dims": [
+          64,
+          32
+        ],
+        "dropout": 0.2,
+        "batch_size": 256,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "loss": "BCEWithLogitsLoss",
+        "patience": 5,
+        "min_delta": 1e-05,
+        "max_epochs": 30,
+        "cpu_threads": 2,
+        "seed": 42
+      },
+      "checkpoint_verification": {
+        "passed": true,
+        "rtol": 1e-06,
+        "atol": 1e-07,
+        "validation_rows": 4500,
+        "max_abs_difference": 0.0
+      }
+    },
+    "run": {
+      "completed_at_utc": "2026-11-30T23:12:40.715130+00:00",
+      "python": "3.13.5",
+      "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+      "packages": {
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.9.1",
+        "joblib": "1.6.0",
+        "torch": "2.15.0"
+      },
+      "arguments": {
+        "data": "data/default of credit card clients.xls",
+        "output": "results/phase4-cpu",
+        "epochs": 30,
+        "skip_torch": false,
+        "device": "cpu",
+        "evaluate_test": false
+      },
+      "pytorch_device": "cpu",
+      "data_sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933",
+      "script_sha256": "2162334d484dc163abd8650640e9c4d0ca75985b16231dc868c341fae4a01c2c",
+      "input_features": 27,
+      "transformed_features": 37,
+      "model_seconds": {
+        "majority": 0.0019862500485032797,
+        "logistic_regression": 0.22984866704791784,
+        "random_forest": 8.980292874970473,
+        "pytorch_mlp": 8.251119249965996
+      },
+      "total_seconds": 19.164764708955772
+    }
+  },
+  "inference_manifest": {
+    "format_version": 1,
+    "raw_feature_columns": [
+      "LIMIT_BAL",
+      "SEX",
+      "EDUCATION",
+      "MARRIAGE",
+      "AGE",
+      "PAY_0",
+      "PAY_2",
+      "PAY_3",
+      "PAY_4",
+      "PAY_5",
+      "PAY_6",
+      "BILL_AMT1",
+      "BILL_AMT2",
+      "BILL_AMT3",
+      "BILL_AMT4",
+      "BILL_AMT5",
+      "BILL_AMT6",
+      "PAY_AMT1",
+      "PAY_AMT2",
+      "PAY_AMT3",
+      "PAY_AMT4",
+      "PAY_AMT5",
+      "PAY_AMT6"
+    ],
+    "feature_engineering": "four_features_v1",
+    "transformed_features": 37,
+    "preprocessor": {
+      "file": "preprocessor.joblib",
+      "sha256": "eb29c39f37be275bcba6fd3e0a85bc0d1e7ec9e6cd66a9a5c970f7877f59ceb5"
+    },
+    "models": {
+      "random_forest": {
+        "file": "random_forest.joblib",
+        "sha256": "f24a0f9085e6540698b4251ed2c1c3fd9297f03603bf6b70dedebefe77f6fa78"
+      },
+      "pytorch_mlp": {
+        "file": "pytorch_model.pt",
+        "sha256": "c842b41bd05e75b5dffaf16628cd823dbc2a45718951bfabaa0c43ad41b3ed4f"
+      }
+    },
+    "default_model": "random_forest",
+    "threshold": 0.3,
+    "prediction_rule": "1 if default_score >= threshold else 0",
+    "threshold_purpose": "Fixed educational scenario; not the validation-F1 threshold or a lending policy.",
+    "calibration": "none; scores are not established calibrated probabilities",
+    "seed": 42,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.9.1",
+      "joblib": "1.6.0",
+      "torch": "2.15.0"
+    },
+    "data_sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933",
+    "training_results": {
+      "file": "results.json",
+      "sha256": "e4f62c9342d78d35d82d415f39d40c31edd31cf36f64420b945b34d5f023982c"
+    },
+    "evaluation_status": "Validation guides development; the seed-42 test partition was previously inspected and is exploratory, not an independent final benchmark."
+  },
+  "validation_metric_change_from_phase2": {
+    "majority": {
+      "average_precision": 0.0,
+      "brier_score": 0.0
+    },
+    "logistic_regression": {
+      "average_precision": 0.0,
+      "brier_score": 0.0
+    },
+    "random_forest": {
+      "average_precision": 0.0,
+      "brier_score": 0.0
+    },
+    "pytorch_mlp": {
+      "average_precision": 0.0,
+      "brier_score": 0.0
+    }
+  },
+  "checkpoint_verification": {
+    "passed": true,
+    "device": "cpu",
+    "validation_rows": 4500,
+    "best_epoch": 22,
+    "reloaded_val_loss": 0.43272390961647034,
+    "max_abs_prediction_difference": 0.0,
+    "rtol": 1e-06,
+    "atol": 1e-07,
+    "validation_metrics": {
+      "average_precision": 0.5449421864472617,
+      "brier_score": 0.13632728159427643
+    },
+    "test_evaluated": false,
+    "checkpoint_sha256": "c842b41bd05e75b5dffaf16628cd823dbc2a45718951bfabaa0c43ad41b3ed4f",
+    "preprocessor_sha256": "eb29c39f37be275bcba6fd3e0a85bc0d1e7ec9e6cd66a9a5c970f7877f59ceb5",
+    "validation_index_sha256": "a3c66f21ce0d6595e1e4c1560c77808587ec8f46e49a2e507e4fd8c6fdf8c45b"
+  },
+  "csv_inference_verification": {
+    "passed": true,
+    "device": "cpu",
+    "test_evaluated": false,
+    "validation_index_sha256": "a3c66f21ce0d6595e1e4c1560c77808587ec8f46e49a2e507e4fd8c6fdf8c45b",
+    "models": {
+      "random_forest": {
+        "passed": true,
+        "validation_rows": 4500,
+        "max_abs_score_difference": 1.1102230246251565e-16,
+        "binary_predictions_identical": true,
+        "rtol": 1e-12,
+        "atol": 1e-12
+      },
+      "pytorch_mlp": {
+        "passed": true,
+        "validation_rows": 4500,
+        "max_abs_score_difference": 1.1920928955078125e-07,
+        "binary_predictions_identical": true,
+        "rtol": 1e-06,
+        "atol": 1e-07
+      }
+    }
+  },
+  "checks": {
+    "tests_passed": 25,
+    "test_seconds": 2.248,
+    "pip_check": "No broken requirements found.",
+    "environment": {
+      "all_locked_versions_match": true,
+      "locked_package_count": 32,
+      "data_sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933",
+      "clean_environment_reinstallation_performed": false
+    },
+    "lockfile_no_index_dry_run_passed": true,
+    "documented_archive_extraction_passed": true,
+    "publication_file_exclusion_check": {
+      "passed": true,
+      "source_and_examples_included": true,
+      "local_data_model_and_environment_files_excluded": true,
+      "candidate_file_count_at_check": 46,
+      "workspace_git_repository_initialized": false
+    },
+    "additional": {
+      "completed_run_overwrite_rejected": true,
+      "exit_code": 2,
+      "manifest_unchanged": true,
+      "new_loss_plot_matches_published_phase2_plot": true
+    }
+  },
+  "resolved_failure": {
+    "cause": "Test fixture run attribute shadowed unittest.TestCase.run",
+    "fix": "Renamed fixture to run_directory; full suite then passed",
+    "transcript": "logs.d/2026-12-01-phase4-initial-failure.log"
+  },
+  "synthetic_cli_checks": {
+    "random_forest": {
+      "purpose": "fictional software smoke check, not predictive evaluation",
+      "rows": [
+        {
+          "row_number": 1,
+          "ID": "synthetic-001",
+          "default_score": 0.0121098901098901,
+          "prediction": 0,
+          "model": "random_forest",
+          "threshold": 0.3
+        },
+        {
+          "row_number": 2,
+          "ID": "synthetic-002",
+          "default_score": 0.4633292334600385,
+          "prediction": 1,
+          "model": "random_forest",
+          "threshold": 0.3
+        },
+        {
+          "row_number": 3,
+          "ID": "synthetic-003",
+          "default_score": 0.0941944259444259,
+          "prediction": 0,
+          "model": "random_forest",
+          "threshold": 0.3
+        }
+      ]
+    },
+    "pytorch_mlp": {
+      "purpose": "fictional software smoke check, not predictive evaluation",
+      "rows": [
+        {
+          "row_number": 1,
+          "ID": "synthetic-001",
+          "default_score": 0.068226136,
+          "prediction": 0,
+          "model": "pytorch_mlp",
+          "threshold": 0.3
+        },
+        {
+          "row_number": 2,
+          "ID": "synthetic-002",
+          "default_score": 0.62245965,
+          "prediction": 1,
+          "model": "pytorch_mlp",
+          "threshold": 0.3
+        },
+        {
+          "row_number": 3,
+          "ID": "synthetic-003",
+          "default_score": 0.20238303,
+          "prediction": 0,
+          "model": "pytorch_mlp",
+          "threshold": 0.3
+        }
+      ]
+    }
+  },
+  "package_lock": [
+    "cloudpickle==3.1.3",
+    "contourpy==1.4.0",
+    "cycler==0.12.1",
+    "et_xmlfile==2.0.0",
+    "filelock==4.3.2",
+    "fonttools==4.69.1",
+    "fsspec==2026.9.0",
+    "Jinja2==3.1.6",
+    "joblib==1.6.0",
+    "kiwisolver==1.5.1",
+    "MarkupSafe==3.0.4",
+    "matplotlib==3.11.2",
+    "mpmath==1.3.0",
+    "narwhals==2.30.0",
+    "networkx==3.7",
+    "numpy==2.5.5",
+    "openpyxl==3.1.5",
+    "packaging==26.4",
+    "pandas==2.3.3",
+    "pillow==13.0.0",
+    "pyparsing==3.3.3",
+    "python-dateutil==4.0.0",
+    "pytz==2026.6",
+    "scikit-learn==1.9.1",
+    "scipy==1.18.1",
+    "setuptools==84.2.1",
+    "sympy==1.14.0",
+    "threadpoolctl==3.8.0",
+    "torch==2.15.0",
+    "typing_extensions==4.16.0",
+    "tzdata==2026.6",
+    "xlrd==2.0.2"
+  ],
+  "source_sha256": {
+    "train.py": "2162334d484dc163abd8650640e9c4d0ca75985b16231dc868c341fae4a01c2c",
+    "predict.py": "86858355e825d55003cddebe833a0c7e1a6c84295d6256ed0204877fd9862a86",
+    "verify_inference.py": "39c7bd77c87ded843079d4226512191f115918893a5aa3ac61705f075059fbf1",
+    "tests/test_inference.py": "8b247fd990b850f18485631b9a0c4bfecddf373772641ebd55b9e6520cc369dd"
+  },
+  "publication_remaining": [
+    "Owner code-license choice",
+    "Workspace Git/remote setup and staged-file review",
+    "Owner review of historical machine paths in public logs",
+    "Fresh-machine/CI installation check"
+  ],
+  "not_performed": [
+    "No demo",
+    "No test performance evaluation",
+    "No publication or external messages",
+    "No clean-room package installation"
+  ]
+}

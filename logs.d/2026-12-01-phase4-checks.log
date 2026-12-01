@@ -1,0 +1,30 @@
+test_bad_headers_and_malformed_records_have_useful_errors (test_inference.InferenceTests.test_bad_headers_and_malformed_records_have_useful_errors) ... ok
+test_blank_cells_use_saved_imputation_and_negative_bills_are_accepted (test_inference.InferenceTests.test_blank_cells_use_saved_imputation_and_negative_bills_are_accepted) ... ok
+test_category_and_integer_code_validation (test_inference.InferenceTests.test_category_and_integer_code_validation) ... ok
+test_changed_artifact_is_rejected_before_deserialization (test_inference.InferenceTests.test_changed_artifact_is_rejected_before_deserialization) ... ok
+test_cli_error_has_nonzero_exit_and_no_output (test_inference.InferenceTests.test_cli_error_has_nonzero_exit_and_no_output) ... ok
+test_forest_csv_predictions_match_direct_pipeline_without_refitting (test_inference.InferenceTests.test_forest_csv_predictions_match_direct_pipeline_without_refitting) ... ok
+test_missing_manifest_and_unavailable_mlp_are_explained (test_inference.InferenceTests.test_missing_manifest_and_unavailable_mlp_are_explained) ... ok
+test_non_numeric_nan_strings_and_infinity_are_rejected (test_inference.InferenceTests.test_non_numeric_nan_strings_and_infinity_are_rejected) ... ok
+test_pytorch_paired_preprocessor_and_partial_batch_match_direct_loading (test_inference.InferenceTests.test_pytorch_paired_preprocessor_and_partial_batch_match_direct_loading) ... ok
+test_reordered_columns_and_text_ids_preserve_feature_order (test_inference.InferenceTests.test_reordered_columns_and_text_ids_preserve_feature_order) ... ok
+test_threshold_boundary_is_inclusive_and_input_cannot_be_overwritten (test_inference.InferenceTests.test_threshold_boundary_is_inclusive_and_input_cannot_be_overwritten) ... ok
+test_early_stopping_restores_best_weights_instead_of_final_weights (test_neural_training.NeuralTrainingTests.test_early_stopping_restores_best_weights_instead_of_final_weights) ... ok
+test_nonfinite_loss_fails_without_saving_a_checkpoint (test_neural_training.NeuralTrainingTests.test_nonfinite_loss_fails_without_saving_a_checkpoint) ... ok
+test_optimization_history_and_checkpoint_round_trip (test_neural_training.NeuralTrainingTests.test_optimization_history_and_checkpoint_round_trip) ... ok
+test_zero_epochs_is_rejected (test_neural_training.NeuralTrainingTests.test_zero_epochs_is_rejected) ... ok
+test_duplicate_counts_detect_conflicting_labels (test_phase3.Phase3Tests.test_duplicate_counts_detect_conflicting_labels) ... ok
+test_exact_groups_ignore_target_id_and_row_index (test_phase3.Phase3Tests.test_exact_groups_ignore_target_id_and_row_index) ... ok
+test_grouped_and_calibration_splits_keep_groups_and_exclude_test_rows (test_phase3.Phase3Tests.test_grouped_and_calibration_splits_keep_groups_and_exclude_test_rows) ... ok
+test_reliability_bins_preserve_counts_and_include_probability_one (test_phase3.Phase3Tests.test_reliability_bins_preserve_counts_and_include_probability_one) ... ok
+test_sigmoid_fits_only_calibration_observations (test_phase3.Phase3Tests.test_sigmoid_fits_only_calibration_observations) ... ok
+test_threshold_counts_and_inclusive_boundary (test_phase3.Phase3Tests.test_threshold_counts_and_inclusive_boundary) ... ok
+test_fractional_target_is_rejected_before_integer_conversion (test_training_safety.TrainingSafetyTests.test_fractional_target_is_rejected_before_integer_conversion) ... ok
+test_heldout_values_do_not_change_fitted_preprocessing (test_training_safety.TrainingSafetyTests.test_heldout_values_do_not_change_fitted_preprocessing) ... ok
+test_test_evaluation_requires_explicit_opt_in (test_training_safety.TrainingSafetyTests.test_test_evaluation_requires_explicit_opt_in) ... ok
+test_threshold_attains_best_observed_validation_f1 (test_training_safety.TrainingSafetyTests.test_threshold_attains_best_observed_validation_f1) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 2.248s
+
+OK

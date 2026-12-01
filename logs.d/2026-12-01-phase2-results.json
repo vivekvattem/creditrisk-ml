@@ -1,0 +1,325 @@
+{
+  "client_date": "2026-12-01",
+  "timezone": "Asia/Kolkata",
+  "phase": 2,
+  "run": {
+    "seed": 42,
+    "counts": {
+      "train": 21000,
+      "validation": 4500,
+      "test": 4500
+    },
+    "positive_rate": {
+      "train": 0.2211904761904762,
+      "validation": 0.22111111111111112,
+      "test": 0.22133333333333333
+    },
+    "validation": {
+      "majority": {
+        "average_precision": 0.22111111111111112,
+        "brier_score": 0.17222099395313684
+      },
+      "logistic_regression": {
+        "average_precision": 0.5104374884731975,
+        "brier_score": 0.14175063973137114
+      },
+      "random_forest": {
+        "average_precision": 0.5463726811087404,
+        "brier_score": 0.13685862112792765
+      },
+      "pytorch_mlp": {
+        "average_precision": 0.5449421864472617,
+        "brier_score": 0.13632728159427643
+      }
+    },
+    "selection_metric": "validation average precision",
+    "selected_model": "random_forest",
+    "threshold_selection": "validation F1",
+    "threshold": 0.2891234648178383,
+    "evaluation_status": "Validation guides development; the seed-42 test partition was previously inspected and is exploratory, not an independent final benchmark.",
+    "test_evaluated": false,
+    "neural_training": {
+      "device": "cpu",
+      "input_dim": 37,
+      "parameter_count": 4545,
+      "completed_epochs": 27,
+      "best_epoch": 22,
+      "best_val_loss": 0.43272390961647034,
+      "training_seconds": 3.3605630829697475,
+      "stop_reason": "early_stopping",
+      "settings": {
+        "hidden_dims": [
+          64,
+          32
+        ],
+        "dropout": 0.2,
+        "batch_size": 256,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "loss": "BCEWithLogitsLoss",
+        "patience": 5,
+        "min_delta": 1e-05,
+        "max_epochs": 30,
+        "cpu_threads": 2,
+        "seed": 42
+      },
+      "checkpoint_verification": {
+        "passed": true,
+        "rtol": 1e-06,
+        "atol": 1e-07,
+        "validation_rows": 4500,
+        "max_abs_difference": 0.0
+      }
+    },
+    "run": {
+      "completed_at_utc": "2026-11-30T20:55:49.008941+00:00",
+      "python": "3.13.5",
+      "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+      "packages": {
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.9.1",
+        "joblib": "1.6.0",
+        "torch": "2.15.0"
+      },
+      "arguments": {
+        "data": "data/default of credit card clients.xls",
+        "output": "results/phase2-cpu",
+        "epochs": 30,
+        "skip_torch": false,
+        "device": "cpu",
+        "evaluate_test": false
+      },
+      "pytorch_device": "cpu",
+      "data_sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933",
+      "script_sha256": "69c348ccf4ed07985a2b6d0b6649c942c8251461cd4ad82ba968426c20d9db1c",
+      "input_features": 27,
+      "transformed_features": 37,
+      "model_seconds": {
+        "majority": 0.0013474589213728905,
+        "logistic_regression": 0.08250162494368851,
+        "random_forest": 4.121468040975742,
+        "pytorch_mlp": 5.910975334001705
+      },
+      "total_seconds": 11.403531417017803
+    }
+  },
+  "independent_checkpoint_verification": {
+    "passed": true,
+    "device": "cpu",
+    "validation_rows": 4500,
+    "best_epoch": 22,
+    "reloaded_val_loss": 0.43272390961647034,
+    "max_abs_prediction_difference": 0.0,
+    "rtol": 1e-06,
+    "atol": 1e-07,
+    "validation_metrics": {
+      "average_precision": 0.5449421864472617,
+      "brier_score": 0.13632728159427643
+    },
+    "test_evaluated": false,
+    "checkpoint_sha256": "c842b41bd05e75b5dffaf16628cd823dbc2a45718951bfabaa0c43ad41b3ed4f",
+    "preprocessor_sha256": "eb29c39f37be275bcba6fd3e0a85bc0d1e7ec9e6cd66a9a5c970f7877f59ceb5",
+    "validation_index_sha256": "a3c66f21ce0d6595e1e4c1560c77808587ec8f46e49a2e507e4fd8c6fdf8c45b"
+  },
+  "training_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5384516201019287,
+      "val_loss": 0.4653940498828888
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.4534472529888153,
+      "val_loss": 0.4489203989505768
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.4448043659301031,
+      "val_loss": 0.4437398016452789
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.4425031360898699,
+      "val_loss": 0.4424018561840057
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.4404778670356387,
+      "val_loss": 0.4403861761093139
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.4377738811402094,
+      "val_loss": 0.4392479956150055
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.4357568822247641,
+      "val_loss": 0.4388304650783539
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.4344005868321373,
+      "val_loss": 0.4385862350463867
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.4345326728082838,
+      "val_loss": 0.4369229972362518
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.4335923317727588,
+      "val_loss": 0.4362160265445709
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.4322426887012663,
+      "val_loss": 0.4372614622116089
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.431658174923488,
+      "val_loss": 0.4366208612918854
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.430528002841132,
+      "val_loss": 0.4343977272510528
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.429274610553469,
+      "val_loss": 0.4337874948978424
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.4276591311863491,
+      "val_loss": 0.4342914521694183
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.4281972344602857,
+      "val_loss": 0.433948665857315
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.4275665543874105,
+      "val_loss": 0.433237075805664
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.4278864040147691,
+      "val_loss": 0.4332227408885956
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.4269154468036833,
+      "val_loss": 0.4331976771354675
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.4245471634297144,
+      "val_loss": 0.4372000992298126
+    },
+    {
+      "epoch": 21,
+      "train_loss": 0.4268086920919872,
+      "val_loss": 0.4335313439369201
+    },
+    {
+      "epoch": 22,
+      "train_loss": 0.4271089561553228,
+      "val_loss": 0.4327239096164703
+    },
+    {
+      "epoch": 23,
+      "train_loss": 0.4254706819852193,
+      "val_loss": 0.4338332712650299
+    },
+    {
+      "epoch": 24,
+      "train_loss": 0.4239376649856567,
+      "val_loss": 0.432968407869339
+    },
+    {
+      "epoch": 25,
+      "train_loss": 0.422579565275283,
+      "val_loss": 0.4333548545837402
+    },
+    {
+      "epoch": 26,
+      "train_loss": 0.4235746266728356,
+      "val_loss": 0.4331423938274383
+    },
+    {
+      "epoch": 27,
+      "train_loss": 0.4227504008611043,
+      "val_loss": 0.4347119033336639
+    }
+  ],
+  "checks": {
+    "tests_passed": 8,
+    "test_seconds": 1.953,
+    "pip_check": "No broken requirements found.",
+    "loss_plot_visually_inspected": true
+  },
+  "classical_validation_ap_change_from_phase1": {
+    "majority": 0.0,
+    "logistic_regression": 0.0,
+    "random_forest": 0.0
+  },
+  "comparison": {
+    "forest_ap_minus_mlp_ap": 0.0014304946614787095,
+    "forest_brier_minus_mlp_brier": 0.0005313395336512261
+  },
+  "package_lock": [
+    "cloudpickle==3.1.3",
+    "contourpy==1.4.0",
+    "cycler==0.12.1",
+    "et_xmlfile==2.0.0",
+    "filelock==4.3.2",
+    "fonttools==4.69.1",
+    "fsspec==2026.9.0",
+    "Jinja2==3.1.6",
+    "joblib==1.6.0",
+    "kiwisolver==1.5.1",
+    "MarkupSafe==3.0.4",
+    "matplotlib==3.11.2",
+    "mpmath==1.3.0",
+    "narwhals==2.30.0",
+    "networkx==3.7",
+    "numpy==2.5.5",
+    "openpyxl==3.1.5",
+    "packaging==26.4",
+    "pandas==2.3.3",
+    "pillow==13.0.0",
+    "pyparsing==3.3.3",
+    "python-dateutil==4.0.0",
+    "pytz==2026.6",
+    "scikit-learn==1.9.1",
+    "scipy==1.18.1",
+    "setuptools==84.2.1",
+    "sympy==1.14.0",
+    "threadpoolctl==3.8.0",
+    "torch==2.15.0",
+    "typing_extensions==4.16.0",
+    "tzdata==2026.6",
+    "xlrd==2.0.2"
+  ],
+  "source_sha256": {
+    "train.py": "69c348ccf4ed07985a2b6d0b6649c942c8251461cd4ad82ba968426c20d9db1c",
+    "verify_neural.py": "d221483af534746d838cf339d5a6ecf7b8a648bcb2e2d733bbc124aab73c1afb",
+    "plot_training.py": "09048f3949655aedab6e27ec34855d8ac0023228e1fdbbd1cbd70be368757272",
+    "tests/test_neural_training.py": "0668e7eee4e7ea37916fb4178c3704d47fa9a2687a81286d7bcb85dc5309d76f",
+    "tests/test_training_safety.py": "ea0d0fcea59eaa915a06dff397ea13910e0bcdc3cc8de64c794cc5da7c977bd0"
+  },
+  "evaluation_caveats": [
+    "UCI test partition not scored in Phase 2; previously inspected test results remain exploratory.",
+    "Validation guides development and is not an independent final estimate.",
+    "Phase 1 found 9 distinct training/validation feature patterns in common; sensitivity analysis deferred to Phase 3.",
+    "One split and seed; no uncertainty assessment or calibration claim."
+  ]
+}

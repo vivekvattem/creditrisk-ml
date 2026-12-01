@@ -1,0 +1,13 @@
+test_early_stopping_restores_best_weights_instead_of_final_weights (test_neural_training.NeuralTrainingTests.test_early_stopping_restores_best_weights_instead_of_final_weights) ... ok
+test_nonfinite_loss_fails_without_saving_a_checkpoint (test_neural_training.NeuralTrainingTests.test_nonfinite_loss_fails_without_saving_a_checkpoint) ... ok
+test_optimization_history_and_checkpoint_round_trip (test_neural_training.NeuralTrainingTests.test_optimization_history_and_checkpoint_round_trip) ... ok
+test_zero_epochs_is_rejected (test_neural_training.NeuralTrainingTests.test_zero_epochs_is_rejected) ... ok
+test_fractional_target_is_rejected_before_integer_conversion (test_training_safety.TrainingSafetyTests.test_fractional_target_is_rejected_before_integer_conversion) ... ok
+test_heldout_values_do_not_change_fitted_preprocessing (test_training_safety.TrainingSafetyTests.test_heldout_values_do_not_change_fitted_preprocessing) ... ok
+test_test_evaluation_requires_explicit_opt_in (test_training_safety.TrainingSafetyTests.test_test_evaluation_requires_explicit_opt_in) ... ok
+test_threshold_attains_best_observed_validation_f1 (test_training_safety.TrainingSafetyTests.test_threshold_attains_best_observed_validation_f1) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.953s
+
+OK

@@ -1,0 +1,174 @@
+{
+  "client_date": "2026-12-01",
+  "timezone": "Asia/Kolkata",
+  "phase": 1,
+  "classical_run": {
+    "seed": 42,
+    "counts": {
+      "train": 21000,
+      "validation": 4500,
+      "test": 4500
+    },
+    "positive_rate": {
+      "train": 0.2211904761904762,
+      "validation": 0.22111111111111112,
+      "test": 0.22133333333333333
+    },
+    "validation": {
+      "majority": {
+        "average_precision": 0.22111111111111112,
+        "brier_score": 0.17222099395313684
+      },
+      "logistic_regression": {
+        "average_precision": 0.5104374884731975,
+        "brier_score": 0.14175063973137114
+      },
+      "random_forest": {
+        "average_precision": 0.5463726811087404,
+        "brier_score": 0.13685862112792765
+      }
+    },
+    "selection_metric": "validation average precision",
+    "selected_model": "random_forest",
+    "threshold_selection": "validation F1",
+    "threshold": 0.2891234648178383,
+    "evaluation_status": "Validation guides development; the seed-42 test partition was previously inspected and is exploratory, not an independent final benchmark.",
+    "test_evaluated": true,
+    "test": {
+      "average_precision": 0.5475619160725624,
+      "roc_auc": 0.7792952632447598,
+      "brier_score": 0.1353442834419183,
+      "f1": 0.5429650613786591,
+      "confusion_matrix": [
+        [
+          2957,
+          547
+        ],
+        [
+          421,
+          575
+        ]
+      ],
+      "classification_report": {
+        "0": {
+          "precision": 0.8753700414446418,
+          "recall": 0.843892694063927,
+          "f1-score": 0.8593432141819238,
+          "support": 3504.0
+        },
+        "1": {
+          "precision": 0.5124777183600713,
+          "recall": 0.5773092369477911,
+          "f1-score": 0.5429650613786591,
+          "support": 996.0
+        },
+        "accuracy": 0.7848888888888889,
+        "macro avg": {
+          "precision": 0.6939238799023566,
+          "recall": 0.710600965505859,
+          "f1-score": 0.7011541377802915,
+          "support": 4500.0
+        },
+        "weighted avg": {
+          "precision": 0.7950498739352568,
+          "recall": 0.7848888888888889,
+          "f1-score": 0.7893181830281346,
+          "support": 4500.0
+        }
+      }
+    },
+    "run": {
+      "completed_at_utc": "2026-11-30T20:19:45.850305+00:00",
+      "python": "3.13.5",
+      "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+      "packages": {
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.9.1",
+        "joblib": "1.6.0"
+      },
+      "arguments": {
+        "data": "data/default of credit card clients.xls",
+        "output": "results/phase1-classical",
+        "epochs": 30,
+        "skip_torch": true,
+        "device": "cpu",
+        "evaluate_test": true
+      },
+      "pytorch_device": null,
+      "data_sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933",
+      "script_sha256": "65ca3bef9571d11dce832a1b6c44cbe10ba2c56ea84a28f7ad1f8a7dabbd8ce1",
+      "input_features": 27,
+      "transformed_features": 37,
+      "model_seconds": {
+        "majority": 0.003219875041395426,
+        "logistic_regression": 0.22609241609461606,
+        "random_forest": 8.796173541923054
+      },
+      "total_seconds": 13.166321958065964
+    }
+  },
+  "data_audit": {
+    "rows": 30000,
+    "original_features": 23,
+    "engineered_features_total": 27,
+    "target_counts": {
+      "0": 23364,
+      "1": 6636
+    },
+    "positive_rate": 0.2212,
+    "original_missing_cells": 0,
+    "engineered_missing_cells": 2598,
+    "duplicate_feature_rows_beyond_first": 56,
+    "duplicate_feature_and_target_rows_beyond_first": 35,
+    "shared_feature_signatures": {
+      "train_validation": 9,
+      "train_test": 12,
+      "validation_test": 2
+    },
+    "categorical_values": {
+      "SEX": [
+        1,
+        2
+      ],
+      "EDUCATION": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "MARRIAGE": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "checks": {
+    "tests_passed": 4,
+    "test_seconds": 2.438,
+    "pip_check": "No broken requirements found.",
+    "torch_cpu_autograd": {
+      "version": "2.15.0",
+      "input": 2.0,
+      "operation": "x squared",
+      "gradient": 4.0
+    }
+  },
+  "validation_ap_change_from_inherited": {
+    "majority": 0.0,
+    "logistic_regression": 0.0,
+    "random_forest": -0.001347437619125813
+  },
+  "pending": [
+    "Full PyTorch model training and checkpoint verification",
+    "Feature engineering ablation",
+    "Duplicate-aware validation sensitivity analysis",
+    "Diagnostics, calibration, error analysis",
+    "Interview materials and demo after ML verification"
+  ]
+}
